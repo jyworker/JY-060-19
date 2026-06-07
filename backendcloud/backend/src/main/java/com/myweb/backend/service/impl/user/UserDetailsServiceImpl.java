@@ -24,11 +24,11 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         QueryWrapper<User> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("username",username);
+        queryWrapper.eq("username", username);
         User user = userMapper.selectOne(queryWrapper);
-        if(user == null){
-            throw new RuntimeException("用户不存在");
+        if (user == null) {
+            throw new UsernameNotFoundException("");
         }
-        return new UserDetailsImpl(user); 
+        return new UserDetailsImpl(user);
     }
 }
